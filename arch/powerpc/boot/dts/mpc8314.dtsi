@@ -63,7 +63,7 @@
 		device_type = "soc";
 		bus-frequency = <0>;
 
-		wdt: wdt@200 {
+		wdt: watchdog@200 {
 			compatible = "mpc83xx_wdt";
 			reg = <0x200 0x100>;
 			device_type = "watchdog";
