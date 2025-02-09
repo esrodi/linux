@@ -52,20 +52,20 @@
 		  0x3 0x0 0xfa000000 0x00008000>;
 
 	flash@0,0 {
-		#address-cells = <1>;
-		#size-cells = <1>;
 		compatible = "cfi-flash";
 		reg = <0x0 0x0 0x800000>;
+		#address-cells = <1>;
+		#size-cells = <1>;
 		bank-width = <2>;
 		device-width = <1>;
 	};
 
 	nand@1,0 {
-		#address-cells = <1>;
-		#size-cells = <1>;
 		compatible = "fsl,mpc8315-fcm-nand",
 			     "fsl,elbc-fcm-nand";
 		reg = <0x1 0x0 0x2000>;
+		#address-cells = <1>;
+		#size-cells = <1>;
 
 		u-boot@0 {
 			reg = <0x0 0x100000>;
@@ -90,11 +90,11 @@
 	};
 
 	mcu_pio: mcu@a {
-		#gpio-cells = <2>;
 		compatible = "fsl,mc9s08qg8-mpc8315erdb",
 			     "fsl,mcu-mpc8349emitx";
 		reg = <0x0a>;
 		gpio-controller;
+		#gpio-cells = <2>;
 	};
 };
 

@@ -45,36 +45,36 @@
 	};
 
 	localbus: localbus@e0005000 {
-		#address-cells = <2>;
-		#size-cells = <1>;
 		compatible = "fsl,mpc8315-elbc", "fsl,elbc", "simple-bus";
 		reg = <0xe0005000 0x1000>;
+		#address-cells = <2>;
+		#size-cells = <1>;
 		interrupts = <77 IRQ_TYPE_LEVEL_LOW>;
 		interrupt-parent = <&ipic>;
 		status = "disabled";
 	};
 
 	immr: soc@e0000000 {
+		compatible = "fsl,mpc8315-immr", "simple-bus";
+		reg = <0xe0000000 0x00000200>;
+		ranges = <0 0xe0000000 0x00100000>;
 		#address-cells = <1>;
 		#size-cells = <1>;
 		device_type = "soc";
-		compatible = "fsl,mpc8315-immr", "simple-bus";
-		ranges = <0 0xe0000000 0x00100000>;
-		reg = <0xe0000000 0x00000200>;
 		bus-frequency = <0>;
 
 		wdt: wdt@200 {
-			device_type = "watchdog";
 			compatible = "mpc83xx_wdt";
 			reg = <0x200 0x100>;
+			device_type = "watchdog";
 		};
 
 		i2c: i2c@3000 {
+			compatible = "fsl-i2c";
+			reg = <0x3000 0x100>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 			cell-index = <0>;
-			compatible = "fsl-i2c";
-			reg = <0x3000 0x100>;
 			interrupts = <14 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-parent = <&ipic>;
 			dfsrr;
@@ -82,26 +82,27 @@
 		};
 
 		spi: spi@7000 {
-			cell-index = <0>;
 			compatible = "fsl,spi";
 			reg = <0x7000 0x1000>;
+			cell-index = <0>;
 			interrupts = <16 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-parent = <&ipic>;
-			mode = "cpu";
 			#address-cells = <1>;
 			#size-cells = <0>;
+			mode = "cpu";
 			status = "disabled";
 		};
 
 		dma@82a8 {
-			#address-cells = <1>;
-			#size-cells = <1>;
 			compatible = "fsl,mpc8315-dma", "fsl,elo-dma";
 			reg = <0x82a8 4>;
 			ranges = <0 0x8100 0x1a8>;
+			#address-cells = <1>;
+			#size-cells = <1>;
 			interrupt-parent = <&ipic>;
 			interrupts = <71 IRQ_TYPE_LEVEL_LOW>;
 			cell-index = <0>;
+
 			dma-channel@0 {
 				compatible = "fsl,mpc8315-dma-channel", "fsl,elo-dma-channel";
 				reg = <0 0x80>;
@@ -109,6 +110,7 @@
 				interrupt-parent = <&ipic>;
 				interrupts = <71 IRQ_TYPE_LEVEL_LOW>;
 			};
+
 			dma-channel@80 {
 				compatible = "fsl,mpc8315-dma-channel", "fsl,elo-dma-channel";
 				reg = <0x80 0x80>;
@@ -116,6 +118,7 @@
 				interrupt-parent = <&ipic>;
 				interrupts = <71 IRQ_TYPE_LEVEL_LOW>;
 			};
+
 			dma-channel@100 {
 				compatible = "fsl,mpc8315-dma-channel", "fsl,elo-dma-channel";
 				reg = <0x100 0x80>;
@@ -123,6 +126,7 @@
 				interrupt-parent = <&ipic>;
 				interrupts = <71 IRQ_TYPE_LEVEL_LOW>;
 			};
+
 			dma-channel@180 {
 				compatible = "fsl,mpc8315-dma-channel", "fsl,elo-dma-channel";
 				reg = <0x180 0x28>;
@@ -144,14 +148,14 @@
 		};
 
 		enet0: ethernet@24000 {
-			#address-cells = <1>;
-			#size-cells = <1>;
-			cell-index = <0>;
-			device_type = "network";
-			model = "eTSEC";
 			compatible = "gianfar";
 			reg = <0x24000 0x1000>;
 			ranges = <0x0 0x24000 0x1000>;
+			device_type = "network";
+			model = "eTSEC";
+			#address-cells = <1>;
+			#size-cells = <1>;
+			cell-index = <0>;
 			local-mac-address = [ 00 00 00 00 00 00 ];
 			interrupts = <32 IRQ_TYPE_LEVEL_LOW>,
 				     <33 IRQ_TYPE_LEVEL_LOW>,
@@ -160,23 +164,23 @@
 			status = "disabled";
 
 			mdio0: mdio@520 {
-				#address-cells = <1>;
-				#size-cells = <0>;
 				compatible = "fsl,gianfar-mdio";
 				reg = <0x520 0x20>;
+				#address-cells = <1>;
+				#size-cells = <0>;
 				status = "disabled";
 			};
 		};
 
 		enet1: ethernet@25000 {
+			compatible = "gianfar";
+			reg = <0x25000 0x1000>;
+			ranges = <0x0 0x25000 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <1>;
 			cell-index = <1>;
 			device_type = "network";
 			model = "eTSEC";
-			compatible = "gianfar";
-			reg = <0x25000 0x1000>;
-			ranges = <0x0 0x25000 0x1000>;
 			local-mac-address = [ 00 00 00 00 00 00 ];
 			interrupts = <35 IRQ_TYPE_LEVEL_LOW>,
 				     <36 IRQ_TYPE_LEVEL_LOW>,
@@ -185,29 +189,29 @@
 			status = "disabled";
 
 			mdio1: mdio@520 {
-				#address-cells = <1>;
-				#size-cells = <0>;
 				compatible = "fsl,gianfar-tbi";
 				reg = <0x520 0x20>;
+				#address-cells = <1>;
+				#size-cells = <0>;
 				status = "disabled";
 			};
 		};
 
 		serial0: serial@4500 {
-			cell-index = <0>;
-			device_type = "serial";
 			compatible = "fsl,ns16550", "ns16550";
 			reg = <0x4500 0x100>;
+			cell-index = <0>;
+			device_type = "serial";
 			clock-frequency = <133333333>;
 			interrupts = <9 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-parent = <&ipic>;
 		};
 
 		serial1: serial@4600 {
-			cell-index = <1>;
-			device_type = "serial";
 			compatible = "fsl,ns16550", "ns16550";
 			reg = <0x4600 0x100>;
+			cell-index = <1>;
+			device_type = "serial";
 			clock-frequency = <133333333>;
 			interrupts = <10 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-parent = <&ipic>;
@@ -239,11 +243,11 @@
 		 * interrupts cell = <intr #, type>
 		 */
 		ipic: interrupt-controller@700 {
+			reg = <0x700 0x100>;
+			device_type = "ipic";
 			interrupt-controller;
 			#address-cells = <0>;
 			#interrupt-cells = <2>;
-			reg = <0x700 0x100>;
-			device_type = "ipic";
 		};
 
 		ipic-msi@7c0 {
@@ -281,6 +285,13 @@
 	};
 
 	pci0: pci@e0008500 {
+		compatible = "fsl,mpc8349-pci";
+		reg = <0xe0008500 0x100		/* internal registers */
+		       0xe0008300 0x8>;		/* config space access registers */
+		ranges = <0x02000000 0 0x90000000 0x90000000 0 0x10000000
+			  0x42000000 0 0x80000000 0x80000000 0 0x10000000
+			  0x01000000 0 0x00000000 0xe0300000 0 0x00100000>;
+		device_type = "pci";
 		interrupt-map-mask = <0xf800 0x0 0x0 0x7>;
 		interrupt-map = <
 				/* IDSEL 0x0E -mini PCI */
@@ -303,29 +314,22 @@
 		interrupt-parent = <&ipic>;
 		interrupts = <66 IRQ_TYPE_LEVEL_LOW>;
 		bus-range = <0x0 0x0>;
-		ranges = <0x02000000 0 0x90000000 0x90000000 0 0x10000000
-			  0x42000000 0 0x80000000 0x80000000 0 0x10000000
-			  0x01000000 0 0x00000000 0xe0300000 0 0x00100000>;
 		clock-frequency = <66666666>;
 		#interrupt-cells = <1>;
 		#size-cells = <2>;
 		#address-cells = <3>;
-		reg = <0xe0008500 0x100		/* internal registers */
-		       0xe0008300 0x8>;		/* config space access registers */
-		compatible = "fsl,mpc8349-pci";
-		device_type = "pci";
 		status = "disabled";
 	};
 
 	pci1: pcie@e0009000 {
-		#address-cells = <3>;
-		#size-cells = <2>;
-		#interrupt-cells = <1>;
-		device_type = "pci";
 		compatible = "fsl,mpc8315-pcie", "fsl,mpc8314-pcie";
 		reg = <0xe0009000 0x00001000>;
 		ranges = <0x02000000 0 0xa0000000 0xa0000000 0 0x10000000
 			  0x01000000 0 0x00000000 0xb1000000 0 0x00800000>;
+		device_type = "pci";
+		#address-cells = <3>;
+		#size-cells = <2>;
+		#interrupt-cells = <1>;
 		bus-range = <0 255>;
 		interrupt-map-mask = <0xf800 0 0 7>;
 		interrupt-map = <0 0 0 1 &ipic 1 IRQ_TYPE_LEVEL_LOW
@@ -337,14 +341,14 @@
 	};
 
 	pci2: pcie@e000a000 {
-		#address-cells = <3>;
-		#size-cells = <2>;
-		#interrupt-cells = <1>;
-		device_type = "pci";
 		compatible = "fsl,mpc8315-pcie", "fsl,mpc8314-pcie";
 		reg = <0xe000a000 0x00001000>;
 		ranges = <0x02000000 0 0xc0000000 0xc0000000 0 0x10000000
 			  0x01000000 0 0x00000000 0xd1000000 0 0x00800000>;
+		device_type = "pci";
+		#address-cells = <3>;
+		#size-cells = <2>;
+		#interrupt-cells = <1>;
 		bus-range = <0 255>;
 		interrupt-map-mask = <0xf800 0 0 7>;
 		interrupt-map = <0 0 0 1 &ipic 2 IRQ_TYPE_LEVEL_LOW
