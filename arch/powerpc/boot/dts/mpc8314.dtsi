@@ -74,10 +74,8 @@
 			reg = <0x3000 0x100>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			cell-index = <0>;
 			interrupts = <14 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-parent = <&ipic>;
-			dfsrr;
 			status = "disabled";
 		};
 
