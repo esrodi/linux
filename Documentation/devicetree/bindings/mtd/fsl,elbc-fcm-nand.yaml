@@ -15,7 +15,7 @@ maintainers:
   - J. Neuschäfer <j.ne@posteo.net>
 
 allOf:
-  - $ref: raw-nand-chip.yaml#
+  - $ref: nand-chip.yaml#
 
 properties:
   compatible:
