@@ -38,7 +38,7 @@
 		};
 	};
 
-	memory {
+	memory@0 {
 		device_type = "memory";
 		reg = <0x00000000 0x08000000>;	// 128MB at 0
 	};
@@ -90,7 +90,7 @@
 		};
 	};
 
-	soc8313@e0000000 {
+	soc@e0000000 {
 		#address-cells = <1>;
 		#size-cells = <1>;
 		device_type = "soc";
@@ -99,7 +99,7 @@
 		reg = <0xe0000000 0x00000200>;
 		bus-frequency = <0>;
 
-		wdt@200 {
+		watchdog@200 {
 			device_type = "watchdog";
 			compatible = "mpc83xx_wdt";
 			reg = <0x200 0x100>;
@@ -358,7 +358,7 @@
 			device_type = "pci";
 		};
 
-		dma@82a8 {
+		dma-controller@82a8 {
 			#address-cells = <1>;
 			#size-cells = <1>;
 			compatible = "fsl,mpc8313-dma", "fsl,elo-dma";
