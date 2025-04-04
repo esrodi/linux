@@ -30,7 +30,7 @@ looks at the .cmd files produced by the kernel build.
 The resulting FIT can be booted by bootloaders which support FIT, such
 as U-Boot, Linuxboot, Tianocore, etc.
 
-Note that this tool does not yet support adding a ramdisk / initrd.
+Note that if a ramdisk is added, it is not compressed.
 """
 
 import argparse
@@ -81,6 +81,8 @@ def parse_args():
           help='Specifies the operating system')
     parser.add_argument('-k', '--kernel', type=str, required=True,
           help='Specifies the (uncompressed) kernel input file (.itk)')
+    parser.add_argument('-r', '--ramdisk', type=str, required=False,
+          help='Specifies the ramdisk input file (initrd/initramfs)')
     parser.add_argument('-v', '--verbose', action='store_true',
                         help='Enable verbose output')
     parser.add_argument('dtbs', type=str, nargs='*',
@@ -133,7 +135,29 @@ def write_kernel(fsw, data, args):
         fsw.property_u32('entry', 0)
 
 
-def finish_fit(fsw, entries):
+def write_ramdisk(fsw, data, args):
+    """Write out the ramdisk image
+
+    Writes a ramdisk node along with the required properties
+
+    Args:
+        fsw (libfdt.FdtSw): Object to use for writing
+        data (bytes): Data to write (possibly compressed)
+        args (Namespace): Contains necessary strings:
+            arch: FIT architecture, e.g. 'arm64'
+            fit_os: Operating Systems, e.g. 'linux'
+    """
+    with fsw.add_node('ramdisk'):
+        fsw.property_string('description', args.ramdisk)
+        fsw.property_string('type', 'ramdisk')
+        fsw.property_string('arch', args.arch)
+        fsw.property_string('os', args.os)
+        fsw.property('data', data)
+        fsw.property_u32('load', 0)
+        fsw.property_u32('entry', 0)
+
+
+def finish_fit(fsw, entries, use_ramdisk):
     """Finish the FIT ready for use
 
     Writes the /configurations node and subnodes
@@ -153,6 +177,8 @@ def finish_fit(fsw, entries):
                 fsw.property('compatible', bytes(compat))
                 fsw.property_string('description', model)
                 fsw.property('fdt', bytes(''.join(f'fdt-{x}\x00' for x in files), "ascii"))
+                if use_ramdisk:
+                    fsw.property('ramdisk', b'ramdisk\x00')
                 fsw.property_string('kernel', 'kernel')
     fsw.end_node()
 
@@ -274,6 +300,13 @@ def build_fit(args):
     size += os.path.getsize(args.kernel)
     write_kernel(fsw, comp_data, args)
 
+    # Handle the ramdisk, if one was specified
+    if args.ramdisk:
+        with open(args.ramdisk, 'rb') as inf:
+            comp_data = inf.read()
+        size += os.path.getsize(args.kernel)
+        write_ramdisk(fsw, comp_data, args)
+
     for fname in args.dtbs:
         # Ignore non-DTB (*.dtb) files
         if os.path.splitext(fname)[1] != '.dtb':
@@ -296,7 +329,7 @@ def build_fit(args):
 
         entries.append([model, compat, files_seq])
 
-    finish_fit(fsw, entries)
+    finish_fit(fsw, entries, args.ramdisk != None)
 
     # Include the kernel itself in the returned file count
     return fsw.as_fdt().as_bytearray(), seq + 1, size
